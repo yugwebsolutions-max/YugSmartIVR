@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 375" width="400" height="375">
+  <rect width="400" height="375" fill="#ffffff" rx="24"/>
+  <path d="M 115 110 A 85 85 0 0 1 285 110" fill="none" stroke="#f5a60f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M 135 122 A 65 65 0 0 1 265 122" fill="none" stroke="#84cc16" stroke-width="11" stroke-linecap="round"/>
+  <polygon points="85,205 175,68 250,205" fill="#009e44"/>
+  <polygon points="85,205 175,68 160,205" fill="#84cc16"/>
+  <polygon points="162,205 248,98 318,205" fill="#008037"/>
+  <polygon points="162,205 248,98 232,205" fill="#009e44"/>
+  <polygon points="75,214 325,214 314,226 86,226" fill="#f5a60f"/>
+  <text x="200" y="286" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="900" font-size="54" fill="#202428" letter-spacing="1">SAHYADRI</text>
+  <text x="200" y="328" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="24" fill="#008a3c" letter-spacing="7">ENTERPRISES</text>
+</svg>

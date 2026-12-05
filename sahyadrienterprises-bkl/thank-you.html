@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You | Sahyadri Smart IVR</title>
+    <!-- Enterprise Security & Anti-Framing Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18480253826"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18480253826');
+    </script>
+
+    <!-- Event snippet for Submit lead form (1) conversion page -->
+    <script>
+      gtag('event', 'conversion', {
+          'send_to': 'AW-18480253826/CdIICPPM1IwdEIKXiexE',
+          'value': 1.0,
+          'currency': 'INR'
+      });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="assets/sahyadri-logo.webp">
+    <link rel="apple-touch-icon" href="assets/sahyadri-logo.webp">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chatbot/bot.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/security.js" defer></script>
+    <script src="js/lead-service.js" defer></script>
+    <script src="chatbot/bot-knowledge.js" defer></script>
+    <script src="chatbot/bot.js" defer></script>
+    
+    <style>
+        .thank-you-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem;
+            background: var(--gradient-hero);
+        }
+        .thank-you-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hover);
+            border: 1px solid var(--border-color);
+            border-top: 6px solid var(--yug-emerald);
+            max-width: 680px;
+            width: 100%;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .success-icon-wrap {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: var(--yug-emerald-light);
+            color: var(--yug-emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.8rem;
+            box-shadow: 0 0 0 12px rgba(0, 150, 64, 0.08);
+            animation: pulseSuccess 2s infinite;
+        }
+        @keyframes pulseSuccess {
+            0%, 100% { box-shadow: 0 0 0 12px rgba(0, 150, 64, 0.08); }
+            50% { box-shadow: 0 0 0 20px rgba(0, 150, 64, 0.15); }
+        }
+        .success-icon-wrap svg {
+            width: 48px;
+            height: 48px;
+        }
+        .thank-you-card h1 {
+            font-size: clamp(1.8rem, 3.5vw, 2.3rem);
+            color: var(--yug-emerald-dark);
+            margin-bottom: 1rem;
+        }
+        .thank-you-card p.lead {
+            font-size: 1.08rem;
+            color: var(--text-body);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+        .next-steps-box {
+            background: var(--bg-grey);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: left;
+            margin-bottom: 2.2rem;
+            border: 1px solid var(--border-color);
+        }
+        .next-steps-box h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .next-steps-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .next-steps-box li {
+            font-size: 0.92rem;
+            color: var(--text-body);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .next-steps-box li::before {
+            content: '✓';
+            color: var(--yug-emerald);
+            font-weight: bold;
+        }
+        .thank-you-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .action-call-btn {
+            background: var(--yug-emerald);
+            color: #ffffff;
+            padding: 0.85rem 1.6rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .action-call-btn:hover {
+            background: var(--yug-emerald-dark);
+            transform: translateY(-2px);
+        }
+        .action-home-btn {
+            background: #ffffff;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border-color);
+            padding: 0.85rem 1.6rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .action-home-btn:hover {
+            border-color: var(--yug-emerald);
+            color: var(--yug-emerald);
+            transform: translateY(-2px);
+        }
+    </style>
+   
+    <!-- Event snippet for Submit lead form conversion page -->
+<script>
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18480253826/rre8CNeAjYkdEIKXiexE',
+        'value': 1.0,
+        'currency': 'INR'
+    });
+  </script>
+
+
+
+</head>
+<body>
+
+    <!-- Top Trust Bar with Official GSTIN & Direct Contact -->
+    <div class="top-trust-bar">
+        <div class="top-trust-container">
+            <div class="top-trust-left">
+                <span class="gst-pill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    GSTIN: <strong class="gst-num">27GBYPS3304G1Z4</strong>
+                </span>
+                <span class="top-trust-divider">•</span>
+                <span class="top-trust-text top-trust-text-long">Govt. Registered Enterprise • Sahyadri Enterprises</span>
+            </div>
+            <div class="top-trust-right">
+                <a href="tel:+919158308156" class="top-trust-link">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span>Sales: +91 9158308156</span>
+                </a>
+                <span class="top-trust-divider">•</span>
+                <a href="mailto:yugwebsolutions@gmail.com" class="top-trust-link">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span>yugwebsolutions@gmail.com</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="assets/sahyadri-logo.webp" alt="Sahyadri Smart IVR" class="logo-img">
+            </a>
+            <div class="header-actions">
+                <a href="tel:+919158308156" class="header-call-pill">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>+91 9158308156</span>
+                </a>
+                <a href="tel:+919158308156" class="header-mobile-call" aria-label="Call Sales Now">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>Call Sales</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thank You Section -->
+    <main class="thank-you-section">
+        <div class="thank-you-card">
+            <div class="success-icon-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            
+            <h1>Thank You!</h1>
+            <p class="lead">We have received your requirement. Our telecommunications hardware specialist will contact you on your mobile number shortly with complete pricing and demonstration details.</p>
+
+            <div class="next-steps-box">
+                <h4>What Happens Next?</h4>
+                <ul>
+                    <li>Our team reviews your selected IVR channel requirements (1, 2, 4, or 8 SIM).</li>
+                    <li>A specialist will reach out to share live device demos and technical specifications.</li>
+                    <li>You will receive an official hardware quotation with a 1-Year Replacement Warranty.</li>
+
+                </ul>
+            </div>
+
+            <div class="thank-you-actions">
+                <a href="tel:+919158308156" class="action-call-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>Call Now: +91 9158308156</span>
+                </a>
+                <a href="index.html" class="action-home-btn">
+                    <span>← Return to Home</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-center">
+                <a href="index.html" class="footer-logo">
+                    <img src="assets/sahyadri-logo.webp" alt="Sahyadri Smart IVR" class="footer-logo-img">
+                </a>
+                                <!-- Navigation Links in Footer -->
+                <nav class="footer-nav">
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#products">Products</a>
+                    <a href="index.html#gallery">Gallery</a>
+                    <a href="index.html#features">Features</a>
+                    <a href="index.html#applications">Applications</a>
+                    <a href="index.html#how-it-works">How It Works</a>
+                    <a href="index.html#why-choose">Why Choose Us</a>
+                    <a href="index.html#comparison">Comparison</a>
+                    <a href="index.html#faq">FAQ</a>
+                </nav>
+                <div class="footer-action-row">
+                    <a href="tel:+919158308156" class="footer-call-pill">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>+91 9158308156</span>
+                    </a>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="dynamic-year">2026</span> Sahyadri Smart IVR. All Rights Reserved. • GSTIN: <strong>27GBYPS3304G1Z4</strong> • <a href="privacy-policy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Dynamic Content Script -->
+    <script>
+        try {
+            let leadName = sessionStorage.getItem('sahyadri_lead_name');
+            let leadReq = sessionStorage.getItem('sahyadri_lead_req');
+            
+            // Fallback from persistent JSON tracker if sessionStorage is empty
+            if (!leadName && window.LeadService) {
+                const leads = window.LeadService.getTrackedLeads();
+                if (leads && leads.length > 0) {
+                    leadName = leads[0].name;
+                    leadReq = leads[0].requirement;
+                }
+            }
+
+            if (leadName) {
+                document.querySelector('.thank-you-card h1').textContent = `Thank You, ${leadName}!`;
+            }
+            if (leadReq) {
+                document.querySelector('.thank-you-card p.lead').innerHTML = `We have received your enquiry for <strong>${leadReq}</strong>. Our telecommunications hardware specialist will contact you on your mobile number shortly with complete pricing and demonstration details.`;
+            }
+        } catch(e) {}
+
+        document.querySelectorAll(".dynamic-year").forEach(el => {
+            el.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+
+</html>
