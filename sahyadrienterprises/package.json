@@ -1,0 +1,12 @@
+{
+  "name": "sahyadri-enterprises-ivr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sahyadri Enterprises - Multi-SIM Smart IVR Telephony Solutions",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.15"
+  }
+}
