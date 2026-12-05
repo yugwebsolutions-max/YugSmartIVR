@@ -1245,13 +1245,13 @@ function renderTableRows(leads) {
 
         html += `
             <tr>
-                <td>
+                <td data-label="Lead ID & Date">
                     <div class="lead-id-time">
                         <strong style="color:#ffffff;">#${leadId.slice(-6)}</strong><br>
                         ${timestamp}
                     </div>
                 </td>
-                <td>
+                <td data-label="Customer & Contact">
                     <div class="cust-name">${name}</div>
                     <div class="cust-contact">
                         <a href="tel:+91${rawMobile}" class="cust-mobile">${formattedMobile}</a>
@@ -1259,16 +1259,16 @@ function renderTableRows(leads) {
                         <a href="${waUrl}" target="_blank" rel="noopener" class="action-icon-btn action-wa-btn" title="WhatsApp Customer">💬</a>
                     </div>
                 </td>
-                <td>
+                <td data-label="Requirement">
                     <span class="pill-req ${pillClass}">${req}</span>
                 </td>
-                <td>
-                    ${email ? `<a href="mailto:${email}" style="color:#38bdf8; text-decoration:none;">${email}</a>` : '<span style="color:#64748b;">Not Provided</span>'}
+                <td data-label="Email">
+                    ${email ? `<a href="mailto:${email}" style="color:#38bdf8; text-decoration:none; word-break:break-all;">${email}</a>` : '<span style="color:#64748b;">Not Provided</span>'}
                 </td>
-                <td>
+                <td data-label="Source">
                     ${renderSourceBadge(l.source)}
                 </td>
-                <td>
+                <td data-label="Lead Status">
                     <div class="custom-status-trigger ${getStatusClass(status)}" onclick="openStatusDropdown(event, '${leadId}')" id="statusTrigger_${leadId}" title="Click to change status" role="button" tabindex="0">
                         <span class="status-dot"></span>
                         <span class="status-text">${escapeHtml(status)}</span>
@@ -1277,10 +1277,10 @@ function renderTableRows(leads) {
                         </svg>
                     </div>
                 </td>
-                <td>
+                <td data-label="Sales Notes" class="td-notes">
                     <input type="text" class="notes-input" value="${notes}" placeholder="Add note & press Enter..." onchange="updateLeadNotes('${leadId}', this.value)" onblur="updateLeadNotes('${leadId}', this.value)" onkeydown="if(event.key==='Enter') this.blur()">
                 </td>
-                <td style="text-align:center;">
+                <td data-label="Action" class="td-action" style="text-align:center;">
                     <button type="button" class="btn-delete-row" onclick="deleteLeadRecord('${leadId}')" title="Delete lead">&times;</button>
                 </td>
             </tr>
