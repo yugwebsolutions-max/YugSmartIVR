@@ -116,7 +116,7 @@ async function writeAdminCredentials(creds) {
 }
 
 // Active Google Apps Script Web App URL
-let activeGoogleScriptUrl = process.env.GOOGLE_SCRIPT_URL || process.env.GOOGLE_SHEET_APP_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycby1ROaHrPLEVJnHqpfaETdG2Ef9FVDtiQTmrTs5UE5vBxs9ORNXp2UV3PJZVEN0oNK4/exec';
+let activeGoogleScriptUrl = process.env.GOOGLE_SCRIPT_URL || process.env.GOOGLE_SHEET_APP_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbwr34uSHjtbPsxRn6PbrfQzI4maNO1odMGwqBdqxUMScGVJawD44IDy6wJfYpFuDet-/exec';
 try {
     if (!activeGoogleScriptUrl && fs.existsSync(GOOGLE_URL_FILE)) {
         activeGoogleScriptUrl = fs.readFileSync(GOOGLE_URL_FILE, 'utf8').trim();

@@ -26,8 +26,10 @@
         crmStorageKey: 'yug_crm_leads',
         googleStorageKey: 'yug_google_script_url',
         // Connected to the shared Yug/Sahyadri CRM Google Sheet Web App (/exec)
-        googleScriptUrl: 'https://script.google.com/macros/s/AKfycby1ROaHrPLEVJnHqpfaETdG2Ef9FVDtiQTmrTs5UE5vBxs9ORNXp2UV3PJZVEN0oNK4/exec'
+        googleScriptUrl: 'https://script.google.com/macros/s/AKfycbwr34uSHjtbPsxRn6PbrfQzI4maNO1odMGwqBdqxUMScGVJawD44IDy6wJfYpFuDet-/exec'
     };
+
+    const RETIRED_GOOGLE_SCRIPT_ID = 'AKfycby1ROaHrPLEVJnHqpfaETdG2Ef9FVDtiQTmrTs5UE5vBxs9ORNXp2UV3PJZVEN0oNK4';
 
     /**
      * Retrieve configured Google Apps Script Web App URL for Sahyadri Enterprises
@@ -35,9 +37,13 @@
     function getGoogleScriptUrl() {
         try {
             const stored = localStorage.getItem(LEAD_CONFIG.googleStorageKey);
+            if (stored && stored.includes(RETIRED_GOOGLE_SCRIPT_ID)) {
+                localStorage.setItem(LEAD_CONFIG.googleStorageKey, LEAD_CONFIG.googleScriptUrl);
+                return LEAD_CONFIG.googleScriptUrl.trim();
+            }
             if (stored && stored.includes('script.google.com')) return stored.trim();
         } catch (e) {}
-        if (window.YUG_GOOGLE_SCRIPT_URL && String(window.YUG_GOOGLE_SCRIPT_URL).includes('script.google.com')) {
+        if (window.YUG_GOOGLE_SCRIPT_URL && String(window.YUG_GOOGLE_SCRIPT_URL).includes('script.google.com') && !String(window.YUG_GOOGLE_SCRIPT_URL).includes(RETIRED_GOOGLE_SCRIPT_ID)) {
             return String(window.YUG_GOOGLE_SCRIPT_URL).trim();
         }
         if (LEAD_CONFIG.googleScriptUrl && LEAD_CONFIG.googleScriptUrl.includes('script.google.com')) {
@@ -92,7 +98,8 @@
                 requirement: lead.requirement || 'IVR Solution',
                 directCall: '+91 9158308156',
                 source: lead.source || window.location.href,
-                status: targetEmail ? ('Dispatched to ' + targetEmail) : 'Captured in Sahyadri CRM'
+                status: 'New Lead',
+                dispatchStatus: targetEmail ? ('Dispatched to ' + targetEmail) : 'Captured in Sahyadri CRM'
             };
             list.unshift(leadRecord);
             localStorage.setItem(LEAD_CONFIG.storageKey, JSON.stringify(list, null, 2));
@@ -188,28 +195,31 @@
             timestamp: timestamp
         });
 
-        // 2.5. Dispatch to Sahyadri Enterprises Google Apps Script Web App (if connected)
+        // 2.5. Dispatch to Sahyadri Enterprises Google Apps Script Web App (awaited & keepalive so redirect never cancels it)
         const googleScriptUrl = getGoogleScriptUrl();
+        let googleSheetPromise = Promise.resolve();
         if (googleScriptUrl) {
             try {
-                fetch(googleScriptUrl, {
+                const gsPayload = JSON.stringify({
+                    action: 'add',
+                    id: persistentLeadId,
+                    timestamp: timestamp,
+                    name: cleanName,
+                    customerName: cleanName,
+                    mobile: cleanMobile,
+                    customerMobileNumber: '+91 ' + cleanMobile,
+                    requirement: cleanReq,
+                    email: cleanEmail || 'Not Provided',
+                    source: cleanSource,
+                    status: 'New Lead',
+                    notes: ''
+                });
+                googleSheetPromise = fetch(googleScriptUrl, {
                     method: 'POST',
                     mode: 'no-cors',
+                    keepalive: true,
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'add',
-                        id: persistentLeadId,
-                        timestamp: timestamp,
-                        name: cleanName,
-                        customerName: cleanName,
-                        mobile: cleanMobile,
-                        customerMobileNumber: '+91 ' + cleanMobile,
-                        requirement: cleanReq,
-                        email: cleanEmail || 'Not Provided',
-                        source: cleanSource,
-                        status: 'New Lead',
-                        notes: ''
-                    })
+                    body: gsPayload
                 }).catch(err => console.warn('[LeadService] Google Sheet post notice:', err));
             } catch (ge) {}
         }
@@ -229,24 +239,46 @@
             recipientEmail: recipientEmail
         };
 
+        const BACKEND_API_FLAG_KEY = 'sahyadri_backend_api_unavailable';
+        const isStaticOnlyHost = () => {
+            const proto = window.location.protocol;
+            const host = (window.location.hostname || '').toLowerCase();
+            const port = String(window.location.port || '');
+            if (proto === 'file:' || host.endsWith('.github.io')) return true;
+            if ((host === 'localhost' || host === '127.0.0.1') && ['5500', '5501', '5502', '8000', '8080'].includes(port)) {
+                return true;
+            }
+            try {
+                if (sessionStorage.getItem(BACKEND_API_FLAG_KEY) === '1') return true;
+            } catch (e) {}
+            return false;
+        };
+
         const dispatchPromise = (async () => {
             let vercelSuccess = false;
-            try {
-                const response = await fetch(LEAD_CONFIG.vercelEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(vercelPayload)
-                });
+            let skipBackendApi = isStaticOnlyHost();
 
-                if (response.ok) {
-                    const resData = await response.json().catch(() => ({}));
-                    if (resData.success && !resData.fallback_needed) {
-                        vercelSuccess = true;
-                        console.log('[LeadService] Dispatched via Sahyadri Vercel endpoint.');
+            if (!skipBackendApi) {
+                try {
+                    const response = await fetch(LEAD_CONFIG.vercelEndpoint, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(vercelPayload)
+                    });
+
+                    if (response.status === 404 || response.status === 405) {
+                        skipBackendApi = true;
+                        try { sessionStorage.setItem(BACKEND_API_FLAG_KEY, '1'); } catch (e) {}
+                    } else if (response.ok) {
+                        const resData = await response.json().catch(() => ({}));
+                        if (resData.success && !resData.fallback_needed) {
+                            vercelSuccess = true;
+                            console.log('[LeadService] Dispatched via Sahyadri Vercel endpoint.');
+                        }
                     }
+                } catch (err) {
+                    console.warn('[LeadService] Vercel endpoint notice:', err);
                 }
-            } catch (err) {
-                console.warn('[LeadService] Vercel endpoint notice:', err);
             }
 
             // 4. Fail-safe Backup: Only send to FormSubmit if a Sahyadri recipientEmail is explicitly configured
@@ -273,14 +305,19 @@
                 } catch (e) {}
             }
 
-            // 5. Sync to local/serverless /api/leads capture endpoint
-            try {
-                fetch('/api/leads', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ action: 'capture', lead: savedRecord })
-                }).catch(() => {});
-            } catch (e) {}
+            // 5. Sync to local/serverless /api/leads capture endpoint (only when backend API is available)
+            if (!skipBackendApi) {
+                try {
+                    fetch('/api/leads', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ action: 'capture', lead: savedRecord })
+                    }).catch(() => {});
+                } catch (e) {}
+            }
+
+            // Wait for Google Sheet dispatch before resolving so thank-you.html redirect does not abort it
+            await googleSheetPromise;
 
             return { success: true, cleanVercel: vercelSuccess };
         })();

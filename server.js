@@ -257,11 +257,16 @@ const server = http.createServer((req, res) => {
 
     // Static File Serving with Path-Traversal Defense & Sensitive File Shielding
     let reqPathname = url.pathname === '/' ? '/index.html' : url.pathname;
-    if (reqPathname === '/crm' || reqPathname === '/crm/') {
-        reqPathname = '/crm/index.html';
+    if (reqPathname.endsWith('/')) {
+        reqPathname = reqPathname + 'index.html';
     }
     const safePath = path.normalize(reqPathname);
-    const filePath = path.join(ROOT_DIR, safePath);
+    let filePath = path.join(ROOT_DIR, safePath);
+    try {
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+            filePath = path.join(filePath, 'index.html');
+        }
+    } catch (e) {}
     const resolvedPath = path.resolve(filePath);
     const resolvedRoot = path.resolve(ROOT_DIR);
 

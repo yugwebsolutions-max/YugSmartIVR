@@ -28,12 +28,15 @@ const CONFIG = {
     companyName: 'Sahyadri Enterprises',
     productName: 'Sahyadri Smart IVR',
     companyPhone: '+91 9158308156',
-    googleScriptUrl: process.env.GOOGLE_SCRIPT_URL || process.env.GOOGLE_SHEET_APP_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycby1ROaHrPLEVJnHqpfaETdG2Ef9FVDtiQTmrTs5UE5vBxs9ORNXp2UV3PJZVEN0oNK4/exec'
+    googleScriptUrl: process.env.GOOGLE_SCRIPT_URL || process.env.GOOGLE_SHEET_APP_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbwr34uSHjtbPsxRn6PbrfQzI4maNO1odMGwqBdqxUMScGVJawD44IDy6wJfYpFuDet-/exec'
 };
+
+const RETIRED_GOOGLE_SCRIPT_ID = 'AKfycby1ROaHrPLEVJnHqpfaETdG2Ef9FVDtiQTmrTs5UE5vBxs9ORNXp2UV3PJZVEN0oNK4';
 
 // Dispatch lead to Google Sheet via Google Apps Script Web App
 async function dispatchToGoogleSheet(leadRecord, clientGoogleUrl) {
-    const targetUrl = clientGoogleUrl || CONFIG.googleScriptUrl;
+    const safeClientUrl = (clientGoogleUrl && !String(clientGoogleUrl).includes(RETIRED_GOOGLE_SCRIPT_ID)) ? clientGoogleUrl : '';
+    const targetUrl = safeClientUrl || CONFIG.googleScriptUrl;
     if (!targetUrl || !targetUrl.includes('script.google.com')) return false;
 
     try {
@@ -317,8 +320,8 @@ module.exports = async function handler(req, res) {
             notes: ''
         };
 
-        // Simultaneously dispatch to Google Sheet via Google Apps Script Web App
-        dispatchToGoogleSheet(leadRecord, body.googleScriptUrl).catch(() => {});
+        // Dispatch to Google Sheet (awaited so serverless runtime does not terminate mid-flight)
+        await dispatchToGoogleSheet(leadRecord, body.googleScriptUrl).catch(() => {});
 
         // Simultaneously persist to CRM lead store
         try {
